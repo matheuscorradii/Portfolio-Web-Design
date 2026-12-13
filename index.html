@@ -163,9 +163,15 @@ footer{padding:72px var(--lado) 32px;background:var(--preto);color:var(--papel)}
 .f-copy{font-size:13px;color:#6b6b6b}
 
 @media(max-width:900px){.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.nav .links{display:none}.cards3{grid-template-columns:1fr 1fr}}
+/* iPhone/Android não suportam fundo "fixed": lá a foto rola junto */
+@media (hover:none),(max-width:900px){.cta-bg{background-attachment:scroll!important;background-position:62% 30%!important}}
 /* ===== CELULAR ===== */
 @media (max-width:700px){
-  section{padding-top:64px;padding-bottom:64px}
+  section{padding-top:56px;padding-bottom:56px}
+  .marq{padding-bottom:0}
+  .arc-track{height:320vh}
+  section:has(>.cta-bg){min-height:0!important;padding-top:72px;padding-bottom:72px}
+  .grid4>div:first-child{padding-top:20px}
   .nav{padding-top:16px;padding-bottom:16px}
   .nav .pill{font-size:13px}
   .hero{min-height:100svh;padding-top:96px;padding-bottom:24px}
@@ -192,7 +198,7 @@ footer{padding:72px var(--lado) 32px;background:var(--preto);color:var(--papel)}
   .dep .txt{padding:28px 24px}
   .dep .ph{min-height:220px;order:-1}
   #sobre img{order:-1;aspect-ratio:4/5!important}
-  .closing{padding-top:110px;padding-bottom:110px}
+  .closing{padding-top:88px;padding-bottom:88px}
   .f-nav{gap:18px}
 }
 </style>
@@ -299,7 +305,7 @@ footer{padding:72px var(--lado) 32px;background:var(--preto);color:var(--papel)}
 
 <!-- 7. CTA: uma mensagem só, alinhada à esquerda -->
 <section style="position:relative;min-height:70vh;display:flex;align-items:center;isolation:isolate;color:#fff">
-  <div style="position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.1) 100%),url('img/cta.jpg') 60% 40% / cover no-repeat fixed"></div>
+  <div class="cta-bg" style="position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.1) 100%),url('img/cta.jpg') 60% 40% / cover no-repeat fixed"></div>
   <div data-fade style="max-width:900px">
     <h2 text-split letters-slide-up style="color:#fff">Seu nome não deve passar despercebido.</h2>
     <div class="passos" style="display:grid;grid-template-columns:repeat(3,auto);gap:40px;justify-content:start;margin:28px 0 44px;color:#e6e3dc">
@@ -536,6 +542,19 @@ addEventListener('load', () => {
   } catch (e) { console.warn('Fumaça sem WebGL, fica o gradiente parado', e); }
 });
 
+</script>
+<script>
+// âncoras do menu e do rodapé com rolagem suave (Lenis quando ativo, nativa no resto)
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href');
+  const alvo = id === '#' ? 0 : document.querySelector(id);
+  if (alvo === null) return;
+  e.preventDefault();
+  const off = id === '#' ? 0 : -70;
+  if (lenis) lenis.scrollTo(alvo, { offset: off, duration: 1.4 });
+  else scrollTo({ top: alvo === 0 ? 0 : alvo.getBoundingClientRect().top + scrollY + off, behavior: 'smooth' });
+  history.replaceState(null, '', id === '#' ? location.pathname : id);
+}));
 </script>
 </body>
 </html>
