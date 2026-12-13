@@ -151,6 +151,7 @@ p{font-size:16px;line-height:1.55;max-width:46ch}
 footer{padding:72px var(--lado) 32px;background:var(--preto);color:var(--papel)}
 .f-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
 .f-tag{font-size:13px;color:#8c8c8c;margin-top:14px}
+.f-logo{display:inline-block;color:inherit;line-height:0}
 .f-nav{display:flex;gap:28px;flex-wrap:wrap}
 .f-nav a{color:#bdbab2;text-decoration:none;font-size:13px}
 .f-nav a:hover{color:#fff}
@@ -372,7 +373,7 @@ footer{padding:72px var(--lado) 32px;background:var(--preto);color:var(--papel)}
 
 <footer>
   <div class="f-top">
-    <div><svg class="logo-svg" style="height:30px;width:115px" role="img" aria-label="corradi"><use href="#logo"/></svg><p class="f-tag">Design com ponto final.</p></div>
+    <div><a class="f-logo" href="#" aria-label="corradi, voltar ao topo"><svg class="logo-svg" style="height:30px;width:115px" aria-hidden="true"><use href="#logo"/></svg></a><p class="f-tag">Design com ponto final.</p></div>
     <nav class="f-nav"><a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a><a href="#perguntas">Perguntas</a></nav>
   </div>
   <div class="f-line"></div>
@@ -382,6 +383,7 @@ footer{padding:72px var(--lado) 32px;background:var(--preto);color:var(--papel)}
       <a class="fc" href="https://wa.me/5531972078382" target="_blank" rel="noopener"><svg class="fi"><use href="#f-wpp"/></svg><span>+55 31 97207-8382</span></a>
       <a class="fc" href="https://instagram.com/matheuscorradii" target="_blank" rel="noopener"><svg class="fi"><use href="#f-ig"/></svg><span>@matheuscorradii</span></a>
     </div>
+    <a class="fc" href="#">Voltar ao topo <span aria-hidden="true">↑</span></a>
     <span class="f-copy">© 2026</span>
   </div>
 </footer>
@@ -514,13 +516,14 @@ const nav = document.querySelector('.nav');
 let lastY = scrollY;
 function navState() {
   const y = scrollY;
-  if (y > lastY + 4 && y > 120) nav.classList.add('hide');
-  else if (y < lastY - 4 || y <= 120) nav.classList.remove('hide');
+  if (y > lastY + 4 && y > 40) nav.classList.add('hide');
+  else if (y < lastY - 4 || y <= 40) nav.classList.remove('hide');
   lastY = y;
   // pega a seção real atrás do menu (ignora divs soltos que bibliotecas criam no body)
   const under = document.elementsFromPoint(innerWidth / 2, 40).find(el => el.closest('section, footer, .arc-track'));
-  const onHero = under && under.closest('.hero');
-  const onDark = under && under.closest('.dark, .arc-track, footer');
+  const hero = under && under.closest('.hero');
+  const onHero = hero && y <= 10;
+  const onDark = hero || (under && under.closest('.dark, .arc-track, footer'));
   nav.classList.toggle('solid', !onHero && !onDark);
   nav.classList.toggle('dark-bg', !onHero && !!onDark);
 }
