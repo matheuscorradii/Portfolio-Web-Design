@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabalho · corradi</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Matheus Corradi: páginas, criativos para tráfego, social media e identidade visual. Design com ponto final.">
+<!-- Modelo único de case: case.html?c=slug. Conteúdo em dados.js -->
+<style>
+:root{--lado:12vw} /* margem lateral de todas as seções */
+@media (max-width:800px){:root{--lado:7vw}}
+@font-face{font-family:CD;src:url("../fonts/CorradiSans-Light.ttf");font-weight:300}
+@font-face{font-family:CD;src:url("../fonts/CorradiSans-Regular.ttf");font-weight:400}
+@font-face{font-family:CD;src:url("../fonts/CorradiSans-Medium.ttf");font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-size:14px;font-family:CD,system-ui,sans-serif;background:#F4F2EC;color:#111;-webkit-font-smoothing:antialiased}
+header,section{padding:28px var(--lado)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:#F4F2EC;padding-top:18px;padding-bottom:18px}
+header nav{display:flex;gap:10px;flex-wrap:wrap}
+a{color:inherit}
+h1{font-size:clamp(36px,5.6vw,86px);font-weight:500;letter-spacing:-.02em;line-height:1;margin:40px 0 16px}
+h2{font-size:clamp(25px,3.2vw,45px);font-weight:500;letter-spacing:-.02em;margin-bottom:32px}
+.tipo{font-size:16px;color:#5c5c5c}
+.tipo::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5195E;margin-right:10px;vertical-align:middle}
+.pill{display:inline-block;padding:11px 20px;border-radius:999px;background:#111;color:#F4F2EC;text-decoration:none}
+.pill.linha{background:none;border:1px solid #111;color:#111}
+.pill.rosa{background:#E5195E;color:#fff}
+.pecas{columns:3 280px;column-gap:20px}
+.pecas img{width:100%;height:auto;display:block;border-radius:14px;margin-bottom:20px;break-inside:avoid}
+.quadro{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.quadro img{width:100%;height:auto;display:block;border-radius:16px}
+.quadro .ass{text-align:center;margin-bottom:10px;font-weight:300}
+.cores,.duo,.duo2{display:grid;gap:14px}
+.cores{grid-auto-flow:column;grid-auto-columns:1fr}
+.cores i{height:34px;border-radius:8px;border:1px solid #0000001f}
+.duo{grid-template-columns:556fr 1158fr}
+.duo2{grid-template-columns:1158fr 536fr}
+details summary{cursor:pointer;text-align:center;margin:40px 0;text-decoration:underline}
+.paginas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-bottom:32px}
+.janela{height:80vh;overflow:auto;border-radius:14px;border:1px solid #d6d3cb;background:#fff}
+.janela img{width:100%;height:auto;display:block}
+.mais{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.mais a{text-decoration:none}
+.mais img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;filter:grayscale(1);transition:filter .5s}
+.mais a:hover img,.mais a:focus-visible img{filter:none}
+.mais b{display:block;font-weight:500;margin-top:10px}
+blockquote{font-size:clamp(20px,2.4vw,29px);line-height:1.35;max-width:26ch}
+blockquote footer{font-size:14px;margin-top:20px;color:#5c5c5c}
+.fim{background:#0b0b0b;color:#F4F2EC;text-align:center;padding:80px var(--lado)}
+.fim h2{margin-bottom:36px}
+@media (hover:none){.mais img{filter:none}}
+@media (max-width:700px){
+  header{flex-wrap:nowrap;gap:8px;padding-top:12px;padding-bottom:12px}
+  header img{height:19px!important}
+  header nav{gap:6px;flex-wrap:nowrap}
+  header .pill{font-size:12px;padding:9px 12px;white-space:nowrap}
+  header .curto{display:none}
+  header .ini{display:inline-block;text-transform:capitalize}
+  h1{margin-top:16px}
+  .janela{height:70vh}
+  .mais{grid-template-columns:1fr 1fr;gap:12px}
+  .cores,.duo,.duo2,.quadro{gap:8px}
+  .quadro img{border-radius:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html"><img src="../img/logo.svg" alt="corradi" style="height:24px;width:auto;display:block"></a>
+  <nav><a class="pill linha" href="../index.html">← <span class="curto">Voltar ao </span><span class="ini">início</span></a><a class="pill" href="../trabalhos.html"><span class="curto">Ver todos os </span><span class="ini">trabalhos</span> →</a></nav>
+</header>
+<main>
+  <section><h1 id="nome"></h1><p class="tipo" id="tipo"></p></section>
+  <section id="quadro-sec" hidden><div class="quadro" id="quadro"></div></section>
+  <section><details id="tudo" open><summary hidden>Ver apresentação completa</summary><div class="paginas" id="paginas"></div><div class="pecas" id="pecas"></div></details></section>
+  <section id="depo" hidden></section>
+  <section id="mais-sec"><h2>Mais do mesmo modelo.</h2><div class="mais" id="mais"></div></section>
+</main>
+<div class="fim">
+  <h2>Quer algo assim?</h2>
+  <a class="pill rosa" href="https://wa.me/5531972078382" target="_blank" rel="noopener">Me conta o que você precisa ↗</a>
+</div>
+<script src="dados.js"></script>
+<script>
+const slug = new URLSearchParams(location.search).get('c');
+const c = CASES.find(x => x.slug === slug) || CASES[0];
+const el = id => document.getElementById(id);
+document.title = c.nome + ' · corradi';
+el('nome').textContent = c.nome + '.';
+el('tipo').textContent = c.tipo;
+
+const q = c.quadro;
+if (q) {
+  const img = k => `<img src="../${q[k]}" alt="${c.nome}: ${k}">`;
+  el('quadro').innerHTML = `<p class="ass">um design por <b>corradi.</b></p>${img('logo')}
+    <div class="cores">${q.cores.map(h => `<i style="background:${h}" title="${h}"></i>`).join('')}</div>
+    <div class="duo">${img('icone')}${img('visual')}</div>
+    <div class="duo2">${img('logo2')}${img('pattern')}</div>${img('foto')}`;
+  el('quadro-sec').hidden = false;
+  // identidade pura: a apresentação inteira fica recolhida
+  if (c.cats.length === 1) { el('tudo').open = false; el('tudo').querySelector('summary').hidden = false; }
+}
+
+c.pecas.forEach((p, i) => {
+  const img = Object.assign(new Image(), { src: '../' + p.src, width: p.w, height: p.h, loading: i ? 'lazy' : 'eager', alt: c.nome + ', peça ' + (i + 1) });
+  if (!p.longa) return el('pecas').append(img);
+  const janela = Object.assign(document.createElement('div'), { className: 'janela', tabIndex: 0 });
+  janela.append(img);
+  el('paginas').append(janela);
+});
+
+if (c.depoimento) {
+  const q = document.createElement('blockquote'), f = document.createElement('footer');
+  q.textContent = c.depoimento.texto;
+  f.textContent = c.depoimento.nome + ' · ' + c.depoimento.cargo;
+  q.append(f); el('depo').append(q); el('depo').hidden = false;
+}
+
+const irmaos = CASES.filter(x => x !== c && x.cats.some(k => c.cats.includes(k)));
+el('mais-sec').hidden = !irmaos.length;
+irmaos.forEach(x => {
+  const a = Object.assign(document.createElement('a'), { href: 'case.html?c=' + x.slug });
+  const b = Object.assign(document.createElement('b'), { textContent: x.nome });
+  a.append(Object.assign(new Image(), { src: '../' + x.capa, width: 800, height: 1000, loading: 'lazy', alt: '' }), b);
+  el('mais').append(a);
+});
+</script>
+</body>
+</html>

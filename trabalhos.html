@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todos os trabalhos · corradi</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Matheus Corradi: páginas, criativos para tráfego, social media e identidade visual. Design com ponto final.">
+<style>
+:root{--lado:12vw} /* margem lateral de todas as seções */
+@media (max-width:800px){:root{--lado:7vw}}
+@font-face{font-family:CD;src:url("fonts/CorradiSans-Light.ttf");font-weight:300}
+@font-face{font-family:CD;src:url("fonts/CorradiSans-Regular.ttf");font-weight:400}
+@font-face{font-family:CD;src:url("fonts/CorradiSans-Medium.ttf");font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-size:14px;font-family:CD,system-ui,sans-serif;background:#F4F2EC;color:#111;-webkit-font-smoothing:antialiased}
+header,main{padding:28px var(--lado)}
+main{padding-bottom:120px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:clamp(36px,5.6vw,86px);font-weight:500;letter-spacing:-.02em;line-height:1;margin:40px 0 56px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:40px 24px}
+.grade a{color:inherit;text-decoration:none}
+.quadro{display:block;overflow:hidden;border-radius:14px;aspect-ratio:4/5}
+.quadro img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.grade a:hover img,.grade a:focus-visible img{transform:scale(1.04)}
+.grade b{display:block;font-weight:500;font-size:18px;margin-top:14px}
+.grade small{display:block;font-size:12px;color:#5c5c5c;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:#111;color:#F4F2EC;text-decoration:none}
+.pill i{width:30px;height:30px;border-radius:50%;background:#F4F2EC;color:#111;display:grid;place-items:center;font-style:normal}
+.pill.rosa{background:#E5195E;color:#fff}
+.pill.rosa i{background:#fff;color:#E5195E}
+.closing{position:relative;overflow:hidden;text-align:center;padding:150px var(--lado);isolation:isolate;background:#0b0b0b;color:#F4F2EC}
+.closing h2{font-size:clamp(33px,4.4vw,67px);font-weight:500;letter-spacing:-.02em;line-height:1}
+.closing p{font-size:16px;line-height:1.55;max-width:46ch}
+#fog{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 30% 40%,#5c5c5c 0%,transparent 55%),radial-gradient(ellipse at 75% 60%,#333 0%,transparent 60%),#0b0b0b}
+@media (max-width:700px){
+  .grade{grid-template-columns:1fr 1fr;gap:24px 12px}
+  .grade b{font-size:14px;margin-top:8px}
+  .grade small{font-size:12px}
+  h1{margin:16px 0 28px}
+  .closing{padding-top:110px;padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="img/logo.svg" alt="corradi" style="height:24px;width:auto;display:block"></a>
+  <a class="pill" href="index.html">Voltar ao início <i>←</i></a>
+</header>
+<main>
+  <h1>Todos os trabalhos.</h1>
+  <div class="grade"></div>
+</main>
+<section class="dark closing" id="contato">
+  <div id="fog"></div>
+  <h2 style="max-width:16ch;margin:0 auto">Chegou no lugar certo.</h2>
+  <div><p style="margin:32px auto 48px;color:#e6e3dc">Me conta o que você está construindo. Eu respondo com um próximo passo claro, sem enrolação.</p>
+  <a class="pill rosa" href="https://wa.me/5531972078382" target="_blank" rel="noopener">Me conta o que você precisa <i>↗</i></a></div>
+</section>
+<script src="cases/dados.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/vanta.fog.min.js"></script>
+<script>
+CASES.forEach(c => {
+  const a = document.createElement('a');
+  a.href = 'cases/case.html?c=' + c.slug;
+  a.innerHTML = `<span class="quadro"><img src="${c.capa}" alt="" width="800" height="1000" loading="lazy"></span><b>${c.nome}</b><small>${c.tipo}</small>`;
+  document.querySelector('.grade').append(a);
+});
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  try { VANTA.FOG({ el: '#fog', mouseControls: true, touchControls: true, gyroControls: false,
+      highlightColor: 0x9c9a95, midtoneColor: 0x3a3a3a, lowlightColor: 0x1a1a1a, baseColor: 0x0b0b0b,
+      blurFactor: .9, speed: 1.5, zoom: 1.1 }); } catch (e) { console.warn('Fumaça sem WebGL, fica o gradiente parado', e); }
+}
+</script>
+</body>
+</html>
