@@ -1,10 +1,10 @@
-# Gera as imagens leves e cases/dados.js a partir de "Modelos de paginas/Clientes".
+# Gera as imagens leves e cases/dados.js a partir de "Clientes".
 # Rodar de qualquer lugar: python ferramentas/_gerar.py
 import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 import os,json,glob,re
 from PIL import Image,ImageOps,ImageChops
 Image.MAX_IMAGE_PIXELS=None
-SRC='../Modelos de paginas/Clientes'; SITE='.'
+SRC='../Clientes'; SITE='.'
 def nat(s): return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)',s)]
 def files(d,pat='*',skip=()):
     return sorted([p.replace('\\','/') for p in glob.glob(f'{SRC}/{d}/{pat}') if os.path.isfile(p) and os.path.basename(p) not in skip],key=nat)
@@ -20,7 +20,7 @@ C=[
 ('richter','Richter Dermatologia','Social media',['social'],'richer/Instagram post - 11.png',files('richer')),
 ('recepcao-calouros','Recepção de Calouros','Criativos de evento',['criativos'],'Evento festa/save the date.jpg',files('Evento festa',skip=('ingressos.jpg',))),
 ('medexperts','Agência MedExperts','Identidade visual',['identidade'],'Identidades visuais/Group 22.png',[f'{SRC}/Identidades visuais/Group 22.png']),
-('ela-no-turismo','Ela no Turismo','Identidade visual',['identidade'],'Identidades visuais/Group 52.png',['Clientes/Identidades visuais/Group 52.png']),
+('ela-no-turismo','Ela no Turismo','Identidade visual',['identidade'],'Identidades visuais/Group 52.png',[f'{SRC}/Identidades visuais/Group 52.png']),
 ('emporio-estacio','Empório Estácio','Criativos para tráfego',['criativos'],f'{R}/ad 06.png',files(R,'ad 0[1-6].png')+[f'{SRC}/{R}/ad 10.png',f'{SRC}/{R}/AD 07.png',f'{SRC}/{R}/AD 9.png']),
 # fora da home
 ('simposio','Simpósio de Medicina da Obesidade','Página e identidade de evento',['paginas','identidade'],'simposio/pag - tem a identidade dela na pasta identidade visual.png',files('simposio')+[f'{SRC}/Identidades visuais/Group 10.png']),
