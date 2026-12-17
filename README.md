@@ -5,6 +5,6 @@ Site estático publicado em https://portfolio-matheus-corradi.vercel.app/ (Verce
 - `index.html` · página inicial
 - `trabalhos.html` · todos os trabalhos
 - `cases/case.html?c=slug` · modelo único de case; o conteúdo vem de `cases/dados.js`
-- `ferramentas/_gerar.py` · gera as imagens leves e o `dados.js` a partir de `../Clientes` (não vai para o ar)
+- `ferramentas/_gerar.py` · gera as imagens leves e o `dados.js` a partir de `../../03-Clientes` (não vai para o ar)
 
 Depoimentos estão ocultos (`hidden` na seção `#depoimentos` do `index.html`) até chegarem os feedbacks reais.

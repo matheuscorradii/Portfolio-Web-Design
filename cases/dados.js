@@ -467,6 +467,106 @@ window.CASES = [
   ]
  },
  {
+  "slug": "lambuza",
+  "nome": "Lambuza",
+  "tipo": "Estudo de caso · identidade visual",
+  "cats": [
+   "identidade"
+  ],
+  "capa": "img/clientes/lambuza/capa.webp",
+  "destaque": true,
+  "pecas": [
+   {
+    "src": "img/clientes/lambuza/1.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/2.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/3.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/4.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/5.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/6.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/7.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/8.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/9.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/10.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/11.webp",
+    "w": 1080,
+    "h": 1920,
+    "longa": false
+   },
+   {
+    "src": "img/clientes/lambuza/12.webp",
+    "w": 1080,
+    "h": 1350,
+    "longa": false
+   }
+  ],
+  "quadro": {
+   "cores": [
+    "#FDC928",
+    "#3A2118",
+    "#FEEBCA",
+    "#EE6A5B",
+    "#9AD9BE",
+    "#FFF6E2"
+   ],
+   "logo": "img/clientes/lambuza/q-logo.webp",
+   "icone": "img/clientes/lambuza/q-icone.webp",
+   "visual": "img/clientes/lambuza/q-visual.webp",
+   "logo2": "img/clientes/lambuza/q-logo2.webp",
+   "pattern": "img/clientes/lambuza/q-pattern.webp",
+   "foto": "img/clientes/lambuza/q-foto.webp"
+  }
+ },
+ {
   "slug": "simposio",
   "nome": "Simpósio de Medicina da Obesidade",
   "tipo": "Página e identidade de evento",

@@ -4,11 +4,13 @@ import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'
 import os,json,glob,re
 from PIL import Image,ImageOps,ImageChops
 Image.MAX_IMAGE_PIXELS=None
-SRC='../Clientes'; SITE='.'
+SRC='../../03-Clientes'; SITE='.'
+LAMB='../../07-Estudo-de-caso/01'  # estudo de caso Lambuza (marca fictícia), fora de 03-Clientes
 def nat(s): return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)',s)]
 def files(d,pat='*',skip=()):
     return sorted([p.replace('\\','/') for p in glob.glob(f'{SRC}/{d}/{pat}') if os.path.isfile(p) and os.path.basename(p) not in skip],key=nat)
 R='restaurante'
+M=f'{LAMB}/03-aplicacoes/mockups'
 # slug, nome, tipo, categorias, capa, pecas, destaque (ordem na home)
 C=[
 ('jenifer','Jenifer Fotografia','Criativos para tráfego',['criativos'],'Jenifer fotografia/ad feed 3.png',files('Jenifer fotografia')),
@@ -23,6 +25,7 @@ C=[
 ('ela-no-turismo','Ela no Turismo','Identidade visual',['identidade'],'Identidades visuais/Group 52.png',[f'{SRC}/Identidades visuais/Group 52.png']),
 ('emporio-estacio','Empório Estácio','Criativos para tráfego',['criativos'],f'{R}/ad 06.png',files(R,'ad 0[1-6].png')+[f'{SRC}/{R}/ad 10.png',f'{SRC}/{R}/AD 07.png',f'{SRC}/{R}/AD 9.png']),
 # fora da home
+('lambuza','Lambuza','Estudo de caso · identidade visual',['identidade'],f'{M}/03-copo-na-mao.jpeg',[f'{M}/{n}.jpeg' for n in ('09-fachada','01-vitrine','03-copo-na-mao','04-copos-p-m-g','05-avental','06-tampa-pote','02-pote-20kg','07-flatlay-kit','08-fidelidade-adesivos','10-cartaz','11-casquinha')]+[f'{LAMB}/04-brandbook/pagina/img/sabores.webp']),
 ('simposio','Simpósio de Medicina da Obesidade','Página e identidade de evento',['paginas','identidade'],'simposio/pag - tem a identidade dela na pasta identidade visual.png',files('simposio')+[f'{SRC}/Identidades visuais/Group 10.png']),
 ('gericlass','Gericlass','Página',['paginas'],'gericlass/Group 39.png',files('gericlass')),
 ('leo-pivotto','Leo Pivotto','Página',['paginas'],'leo pivotto/Frame 1.png',files('leo pivotto')),
@@ -41,7 +44,7 @@ def load(p):
 data=[]; used=set()
 for i,(slug,nome,tipo,cats,capa,pecas) in enumerate(C):
     out=f'{SITE}/img/clientes/{slug}'; os.makedirs(out,exist_ok=True)
-    capa=capa if capa.startswith(SRC) else f'{SRC}/{capa}'
+    capa=capa if capa.startswith('..') else f'{SRC}/{capa}'
     im=load(capa); w,h=im.size
     if h/w>1.25: nh=int(w*1.25); top=0 if h/w>2 else (h-nh)//2; im=im.crop((0,top,w,top+nh))
     else: nw=int(h*.8); im=im.crop(((w-nw)//2,0,(w-nw)//2+nw,h))
@@ -54,7 +57,7 @@ for i,(slug,nome,tipo,cats,capa,pecas) in enumerate(C):
         if im.height>16000: im=im.resize((round(im.width*16000/im.height),16000),Image.LANCZOS)
         im.save(f'{out}/{n}.webp',quality=80)
         gal.append({'src':f'img/clientes/{slug}/{n}.webp','w':im.width,'h':im.height,'longa':longa})
-    data.append({'slug':slug,'nome':nome,'tipo':tipo,'cats':cats,'capa':f'img/clientes/{slug}/capa.webp','destaque':slug in ('jenifer','saitta','pomaretto','maria-guimaraes','bergamin','comissao-relampago','richter','recepcao-calouros','ela-no-turismo','emporio-estacio','gericlass','captura-netflix'),'pecas':gal})
+    data.append({'slug':slug,'nome':nome,'tipo':tipo,'cats':cats,'capa':f'img/clientes/{slug}/capa.webp','destaque':slug in ('jenifer','saitta','pomaretto','maria-guimaraes','bergamin','comissao-relampago','richter','recepcao-calouros','ela-no-turismo','emporio-estacio','gericlass','captura-netflix','lambuza'),'pecas':gal})
 open(f'{SITE}/cases/dados.js','w',encoding='utf8').write('// Lista de trabalhos. A ordem dos destaques é a ordem do carrossel.\n// Para depoimento, adicione: depoimento: {texto:"...", nome:"...", cargo:"..."}\nwindow.CASES = '+json.dumps(data,ensure_ascii=False,indent=1)+';\n')
 allf=[p.replace('\\','/') for p in glob.glob(f'{SRC}/**/*',recursive=True) if os.path.isfile(p)]
 print('fora:',[p for p in allf if p not in used])
@@ -96,6 +99,23 @@ for c in data:
                 im=im.crop(d.getbbox()); im=ImageOps.expand(im,border=round(max(im.height*.18,im.width*.08)),fill=bg)
             im=ImageOps.pad(im,(W,H),Image.LANCZOS,color=im.getpixel((2,2)))
         rel=f"img/clientes/{c['slug']}/q-{nome}.webp"; im.save(f'{SITE}/{rel}',quality=85); q[nome]=rel
+    c['quadro']=q
+# quadro da Lambuza: logo, mascote e mockups do próprio estudo de caso
+def tile(p,nome,modo,bg):
+    im=Image.open(p).convert('RGBA'); W,H=TAM[nome]
+    if modo=='p':
+        im=im.crop(im.getchannel('A').getbbox()); f=Image.new('RGB',im.size,bg); f.paste(im,mask=im)
+        im=ImageOps.expand(f,border=round(max(im.height*.18,im.width*.08)),fill=bg); return ImageOps.pad(im,(W,H),Image.LANCZOS,color=bg)
+    return ImageOps.fit(im.convert('RGB'),(W,H),Image.LANCZOS,centering=(.5,.38))
+CREME,CHOC,MENTA=(254,235,202),(58,33,24),(154,217,190)
+E=f'{LAMB}/02-logo'
+for c in data:
+    if c['slug']!='lambuza': continue
+    q={'cores':['#FDC928','#3A2118','#FEEBCA','#EE6A5B','#9AD9BE','#FFF6E2']}
+    for nome,modo,arq,bg in [('logo','p',f'{E}/exportar/logo-principal.png',CREME),('icone','p',f'{E}/mascote-sem-fundo/mascote-4.png',MENTA),
+        ('visual','c',f'{M}/07-flatlay-kit.jpeg',None),('logo2','p',f'{E}/exportar/logo-negativo.png',CHOC),
+        ('pattern','c',f'{M}/08-fidelidade-adesivos.jpeg',None),('foto','c',f'{M}/09-fachada.jpeg',None)]:
+        rel=f"img/clientes/lambuza/q-{nome}.webp"; tile(arq,nome,modo,bg).save(f'{SITE}/{rel}',quality=85); q[nome]=rel
     c['quadro']=q
 open(f'{SITE}/cases/dados.js','w',encoding='utf8').write('// Lista de trabalhos. A ordem dos destaques é a ordem do carrossel.\n// Para depoimento, adicione: depoimento: {texto:"...", nome:"...", cargo:"..."}\nwindow.CASES = '+json.dumps(data,ensure_ascii=False,indent=1)+';\n')
 
